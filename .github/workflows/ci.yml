@@ -1,0 +1,46 @@
+name: Snacky tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: Test group to run
+        required: true
+        default: full
+        type: choice
+        options:
+          - full
+          - smoke
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run smoke group
+        if: github.event_name == 'workflow_dispatch' && inputs.group == 'smoke'
+        run: mvn --batch-mode --no-transfer-progress -Psmoke test
+      - name: Run full suite
+        if: github.event_name != 'workflow_dispatch' || inputs.group != 'smoke'
+        run: mvn --batch-mode --no-transfer-progress test
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snacky-test-reports
+          path: |
+            target/extent-report.html
+            target/surefire-reports/*.xml
+          if-no-files-found: warn

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacky - Sản phẩm</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Snacky</h1>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="admin.html">Quản trị</a>
+            <a href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Tất cả sản phẩm</h2>
+
+        <section class="filter-section">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Tìm tên sản phẩm..."
+            >
+
+            <select id="category-filter">
+                <option value="all">Tất cả danh mục</option>
+                <option value="Snack">Snack</option>
+                <option value="Bánh">Bánh</option>
+                <option value="Kẹo">Kẹo</option>
+            </select>
+
+            <select id="sort-select">
+                <option value="default">Sắp xếp mặc định</option>
+                <option value="low-high">Giá thấp đến cao</option>
+                <option value="high-low">Giá cao đến thấp</option>
+            </select>
+        </section>
+
+        <section>
+            <div id="product-list" class="product-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Snacky</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

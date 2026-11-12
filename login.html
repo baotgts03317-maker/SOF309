@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Snacky</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Snacky</a>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="login.html">Đăng nhập</a>
+            <a href="register.html">Đăng ký</a>
+            <a href="contact.html">Liên hệ</a>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        <h2>Đăng nhập</h2>
+
+        <form class="check-form">
+            <label>Email</label>
+            <input id="login-email" type="text" data-check="email" data-label="email">
+            <small class="error"></small>
+
+            <label>Mật khẩu</label>
+            <input id="login-password" type="password" data-check="password" data-label="mật khẩu">
+            <small class="error"></small>
+
+            <button type="submit">Đăng nhập</button>
+            <p class="form-result"></p>
+        </form>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

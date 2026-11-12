@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacky - Trang chủ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Snacky</h1>
+        <p>Món ngon nhỏ, niềm vui lớn</p>
+
+        
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="products.html">Sản phẩm</a>
+            <a href="admin.html">Quản trị</a>
+            <a href="login.html">Đăng nhập</a>
+            <a href="register.html">Đăng ký</a>
+            <a href="contact.html">Liên hệ</a>
+            <a href="cart.html">
+                Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+</nav>
+
+    </header>
+
+    <main>
+        <section class="banner-slider">
+            <img id="banner-image"
+            src="https://placehold.co/1200x350?text=Snacky"
+            alt="Banner Snacky">
+
+            <div class="banner-content">
+                <h2 id="banner-title">Chào mừng đến với Snacky</h2>
+                <p id="banner-description">Món ngon nhỏ, niềm vui lớn.</p>
+                <a href="products.html" class="btn">Xem sản phẩm</a>
+            </div>
+
+            <div class="banner-buttons">
+                <button id="banner-prev" type="button">Trước</button>
+                <button id="banner-next" type="button">Tiếp</button>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>Sản phẩm nổi bật</h2>
+            <div id="product-list" class="product-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Snacky. Món ngon nhỏ, niềm vui lớn.</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
