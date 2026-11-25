@@ -1,25 +1,21 @@
-# Snacky test plan
+# Kế hoạch kiểm thử Snacky
 
-## Scope
+## Phạm vi
 
-Validate registration, login, product administration (create/read/update/delete), product search/filter/sort, and cart quantity/total behavior in the supplied Snacky web application.
+Kiểm tra đăng ký, đăng nhập, quản trị sản phẩm (thêm, xem, sửa, xóa), tìm kiếm/lọc/sắp xếp và giỏ hàng.
 
-## Test approach
+## Cách tiếp cận
 
-- Use equivalence partitioning and boundary-value analysis for form input limits.
-- Use decision-table coverage for login credentials, product category, and combined product filters.
-- Use state-transition checks for registration/login and cart quantity changes.
-- Use JUnit 6 for Java business-rule tests and Selenium WebDriver for browser flows.
-- Run the smoke-tagged successful registration/login and product CRUD flow on demand; run the full suite on pushes and pull requests.
+- Phân vùng tương đương và giá trị biên cho dữ liệu biểu mẫu.
+- Bảng quyết định cho đăng nhập, danh mục và bộ lọc.
+- Kiểm tra chuyển trạng thái của đăng ký/đăng nhập và giỏ hàng.
+- JUnit 6 kiểm tra luật nghiệp vụ Java; Selenium WebDriver kiểm tra luồng trình duyệt.
+- Chạy nhóm smoke theo yêu cầu; chạy toàn bộ khi push hoặc tạo pull request.
 
-## Test data and environment
+## Dữ liệu và môi trường
 
-Use unique `@example.test` email addresses and synthetic product names. The application runs as a static site and persists state in browser localStorage. Tests clear their own localStorage before each browser scenario. No production account or payment flow is present.
+Dùng email thử miền `@example.test` và tên sản phẩm giả lập. Website lưu dữ liệu trong localStorage; mỗi kịch bản tự xóa dữ liệu thử. Không dùng tài khoản thật hay thanh toán.
 
-## Entry and exit criteria
+## Điều kiện và giới hạn
 
-Entry: application files and Java 17+ available. Exit: all required tests pass; any failure is recorded with its test ID and report. Browser coverage is limited to Chrome.
-
-## Limits
-
-The supplied ASM archive contains HTML/CSS/JavaScript only; it has no Java controller, server, or database. The JUnit module therefore exercises a Java business-rule reference implementation of the same published rules; Selenium exercises the actual web pages. localStorage credentials are suitable only for this local educational demo, not real authentication.
+Cần mã nguồn, Java 17 trở lên; chỉ kiểm tra Chrome. ASM.rar chỉ có HTML/CSS/JavaScript, không có controller Java, máy chủ hoặc cơ sở dữ liệu. JUnit kiểm tra bộ luật nghiệp vụ tham chiếu; Selenium kiểm tra website thật. Mật khẩu localStorage chỉ phù hợp bản demo.

@@ -1,20 +1,20 @@
-# Snacky test cases
+# Các trường hợp kiểm thử Snacky
 
-| ID | Feature | Test data / action | Expected result | Technique | Priority |
+| Mã | Chức năng | Dữ liệu / thao tác | Kết quả mong đợi | Kỹ thuật | Ưu tiên |
 |---|---|---|---|---|---|
-| TC-REG-01 | Register | Valid unique name/email/password/confirmation | Account stored; success message; form clears | Equivalence partition | High |
-| TC-REG-02 | Name boundary | 1, 2, 30, 31 characters | Reject 1/31; accept 2/30 | Boundary values | High |
-| TC-REG-03 | Email | Valid address, malformed address, >100 characters | Accept valid only | Equivalence + boundary | High |
-| TC-REG-04 | Password boundary | Length 5, 6, 20, 21 | Reject 5/21; accept 6/20 | Boundary values | High |
-| TC-REG-05 | Password confirmation | Matching and non-matching values | Accept match; reject mismatch | Equivalence partition | High |
-| TC-REG-06 | Duplicate registration | Register the same email twice | Second registration rejected; one account remains | State transition | High |
-| TC-LOG-01 | Login | Existing email and correct password | Success message and session created | Decision table | High |
-| TC-LOG-02 | Login | Unknown email or wrong password | Error message; no session | Decision table | High |
-| TC-PROD-01 | Create product | Name, positive price, supported category | Product appears in admin list and catalog | Positive path | High |
-| TC-PROD-02 | Create product validation | Empty name, zero/negative price, no category | Product is not saved | Boundary/negative | High |
-| TC-PROD-03 | Update product | Edit name, price, category of existing product | Updated values shown; ID unchanged | State transition | High |
-| TC-PROD-04 | Delete product | Confirm deletion | Product absent from list and persisted data | State transition | High |
-| TC-FLT-01 | Search/filter/sort | Search term + category + each sort order | Only matching category/name; prices ordered correctly | Decision table | Medium |
-| TC-CART-01 | Cart add/increase | Add one item twice; increase once | Quantity 3; total equals price × 3 | State transition | High |
-| TC-CART-02 | Cart decrease/remove | Decrease quantity to zero, then remove item | Item disappears; total/count update | Boundary/state transition | High |
-| TC-CON-01 | Contact validation | Message lengths 9, 10, 500, 501 | Reject 9/501; accept 10/500 | Boundary values | Medium |
+| TC-REG-01 | Đăng ký | Dữ liệu hợp lệ, email mới | Lưu tài khoản, báo thành công, xóa biểu mẫu | Phân vùng tương đương | Cao |
+| TC-REG-02 | Biên họ tên | Độ dài 1, 2, 30, 31 | Từ chối 1/31; nhận 2/30 | Giá trị biên | Cao |
+| TC-REG-03 | Email | Hợp lệ, sai định dạng, quá 100 ký tự | Chỉ nhận email hợp lệ tối đa 100 ký tự | Phân vùng + giá trị biên | Cao |
+| TC-REG-04 | Biên mật khẩu | Độ dài 5, 6, 20, 21 | Từ chối 5/21; nhận 6/20 | Giá trị biên | Cao |
+| TC-REG-05 | Xác nhận mật khẩu | Trùng/không trùng | Chỉ chấp nhận giá trị trùng | Phân vùng tương đương | Cao |
+| TC-REG-06 | Email trùng | Đăng ký hai lần cùng email | Lần hai bị từ chối | Chuyển trạng thái | Cao |
+| TC-LOG-01 | Đăng nhập | Email đã đăng ký, mật khẩu đúng | Báo thành công, tạo phiên | Bảng quyết định | Cao |
+| TC-LOG-02 | Đăng nhập | Email lạ hoặc mật khẩu sai | Báo lỗi, không tạo phiên | Bảng quyết định | Cao |
+| TC-PROD-01 | Thêm sản phẩm | Tên, giá dương, danh mục hợp lệ | Sản phẩm xuất hiện | Luồng tích cực | Cao |
+| TC-PROD-02 | Kiểm tra sản phẩm | Tên trống, giá ≤ 0, thiếu danh mục | Không lưu sản phẩm | Giá trị biên / kiểm thử âm | Cao |
+| TC-PROD-03 | Sửa sản phẩm | Sửa sản phẩm có sẵn | Lưu dữ liệu mới, giữ nguyên mã | Chuyển trạng thái | Cao |
+| TC-PROD-04 | Xóa sản phẩm | Xác nhận xóa | Sản phẩm bị loại khỏi danh sách và dữ liệu lưu | Chuyển trạng thái | Cao |
+| TC-FLT-01 | Tìm/lọc/sắp xếp | Từ khóa, danh mục, thứ tự giá | Kết quả và thứ tự giá chính xác | Bảng quyết định | Vừa |
+| TC-CART-01 | Thêm/tăng giỏ | Thêm hai lần rồi tăng một lần | Số lượng 3; tổng = giá × 3 | Chuyển trạng thái | Cao |
+| TC-CART-02 | Giảm/xóa giỏ | Giảm về 0 rồi xóa | Món biến mất; tổng cập nhật | Giá trị biên / chuyển trạng thái | Cao |
+| TC-CON-01 | Liên hệ | Nội dung 9, 10, 500, 501 ký tự | Từ chối 9/501; nhận 10/500 | Giá trị biên | Vừa |

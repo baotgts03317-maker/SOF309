@@ -1,21 +1,21 @@
-# Snacky business rules (RAG reference)
+# Quy tắc nghiệp vụ Snacky (tài liệu tham chiếu RAG)
 
-These rules were retrieved from `js/modules/form-validation.js`, `js/modules/admin.js`, `js/modules/cart-page.js`, `js/modules/cart.js`, and the page forms before generating the test plan.
+Quy tắc được trích từ các mô-đun xác thực biểu mẫu, quản trị sản phẩm và giỏ hàng trước khi tạo kế hoạch kiểm thử.
 
-| ID | Rule |
+| Mã | Quy tắc |
 |---|---|
-| BR-01 | Name is required and contains 2–30 characters after trimming. |
-| BR-02 | Email is required, must match a basic `local@domain.tld` pattern, and is at most 100 characters. |
-| BR-03 | Password is required and contains 6–20 characters. |
-| BR-04 | Registration confirmation must exactly match the password. |
-| BR-05 | Registration rejects an email already stored in the browser. Successful registration stores the account and allows a later login. |
-| BR-06 | Login succeeds only for a stored email/password pair; invalid credentials show an error and do not create a session. |
-| BR-07 | A product requires a non-empty name, a positive price, and one supported category (Snack, Bánh, Kẹo). Image and description are optional. |
-| BR-08 | Product CRUD changes persist in localStorage; editing preserves the product ID; deleting removes the product. |
-| BR-09 | Adding the same product to cart increments quantity. Cart total is the sum of price × quantity. Decreasing quantity to zero removes the item. |
-| BR-10 | Product search matches name case-insensitively; category and ascending/descending price filters may be combined. |
-| BR-11 | Contact name follows BR-01; message is required and contains 10–500 characters. |
+| BR-01 | Họ tên bắt buộc, dài 2–30 ký tự sau khi bỏ khoảng trắng đầu/cuối. |
+| BR-02 | Email bắt buộc, theo dạng cơ bản `local@domain.tld`, tối đa 100 ký tự. |
+| BR-03 | Mật khẩu bắt buộc, dài 6–20 ký tự. |
+| BR-04 | Mật khẩu xác nhận phải trùng chính xác. |
+| BR-05 | Từ chối email đã đăng ký; đăng ký thành công lưu tài khoản để đăng nhập sau. |
+| BR-06 | Chỉ cặp email/mật khẩu đã lưu đăng nhập được; thông tin sai không tạo phiên. |
+| BR-07 | Sản phẩm cần tên, giá dương và danh mục Snack/Bánh/Kẹo; ảnh/mô tả tùy chọn. |
+| BR-08 | CRUD sản phẩm lưu trong localStorage; sửa giữ mã, xóa loại bỏ sản phẩm. |
+| BR-09 | Thêm món trùng tăng số lượng; tổng = giá × số lượng; giảm về 0 thì xóa món. |
+| BR-10 | Tìm tên không phân biệt hoa/thường; có thể kết hợp danh mục và sắp xếp giá. |
+| BR-11 | Họ tên liên hệ theo BR-01; nội dung bắt buộc, dài 10–500 ký tự. |
 
-## Retrieval note
+## Ghi chú truy xuất
 
-The rules above are the retrieved context supplied to the generative prompt in `../ai/evidence-y2.md`. Where the original implementation had no account/session behavior, BR-05 and BR-06 describe the Y1 implementation added for this assignment.
+Các quy tắc được đưa vào prompt tại `../ai/evidence-y2.md`. BR-05/06 mô tả chức năng tài khoản được bổ sung ở Y1 vì bản gốc chưa có.

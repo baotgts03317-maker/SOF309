@@ -1,41 +1,30 @@
-# AI evidence — Y2 Test Plan and Test Cases
+# Minh chứng sử dụng AI — Y2: Kế hoạch và trường hợp kiểm thử
 
-## Tool and version
+## Công cụ và phiên bản
 
-- Tool: OpenAI Codex
-- Model label: GPT-6 (the session identifies the model family; no build or snapshot ID is exposed)
-- Date: 2026-11-12
-- Use: draft Test Plan and detailed Test Cases from retrieved business rules; the final content was reviewed and edited by the student.
+- Công cụ: OpenAI Codex.
+- Nhãn mô hình: GPT-6. Phiên làm việc không hiển thị mã bản dựng cụ thể.
+- Ngày thực hiện: 12/11/2026.
+- Mục đích: tạo bản nháp kế hoạch và trường hợp kiểm thử dựa trên quy tắc nghiệp vụ đã truy xuất; sau đó rà soát và chỉnh sửa.
 
-## Retrieved context (RAG)
+## Ngữ cảnh truy xuất (RAG)
 
-Knowledge source: `docs/knowledge/business-rules.md`, retrieved from the application's validation, product admin, product listing, and cart modules. Retrieved rule IDs: BR-01 through BR-11. The prompt below includes the retrieved rule content so generation is grounded in the project rules rather than generic assumptions.
+Nguồn kiến thức: `docs/knowledge/business-rules.md`, được đối chiếu với mô-đun xác thực biểu mẫu, quản trị sản phẩm, danh sách sản phẩm và giỏ hàng. Các quy tắc BR-01 đến BR-11 được đưa vào prompt để nội dung sinh ra bám theo ứng dụng, không tự giả định chức năng thanh toán hay backend.
 
-## Prompt used
+## Prompt đã sử dụng
 
-```text
-You are helping prepare a concise test plan and detailed test cases for a student web application. Use only the retrieved rules below. Do not invent checkout, payment, server, database, or role behavior. Cover positive and negative paths, equivalence partitions, boundary values, decision tables, and state transitions. For each test case give ID, feature, data/action, expected result, technique, and priority. Keep the plan concise.
+Prompt gốc được viết bằng tiếng Anh. Bản dịch tiếng Việt:
 
-Retrieved business rules:
-BR-01 name required, 2–30 trimmed characters.
-BR-02 email required, basic local@domain.tld pattern, at most 100 characters.
-BR-03 password required, 6–20 characters.
-BR-04 confirmation exactly matches password.
-BR-05 registration rejects duplicate stored email; success stores an account for later login.
-BR-06 login succeeds only for a stored email/password pair; invalid credentials create no session.
-BR-07 product requires name, positive price, and Snack/Bánh/Kẹo category; image/description optional.
-BR-08 product CRUD persists in localStorage; edit preserves ID; delete removes item.
-BR-09 cart add increments duplicate item; total is price × quantity; decrementing to zero removes it.
-BR-10 case-insensitive product-name search; category and price sort can combine.
-BR-11 contact name follows BR-01; message required, 10–500 characters.
-```
+> Hãy soạn kế hoạch kiểm thử ngắn gọn và các trường hợp kiểm thử chi tiết cho ứng dụng web sinh viên. Chỉ dùng quy tắc nghiệp vụ được cung cấp; không tự thêm thanh toán, máy chủ, cơ sở dữ liệu hay vai trò. Bao quát luồng tích cực/tiêu cực, phân vùng tương đương, giá trị biên, bảng quyết định và chuyển trạng thái. Mỗi trường hợp gồm mã, chức năng, dữ liệu/thao tác, kết quả mong đợi, kỹ thuật và độ ưu tiên.
 
-## Version history
+Ngữ cảnh được truy xuất: họ tên 2–30 ký tự; email đúng dạng cơ bản và tối đa 100 ký tự; mật khẩu 6–20 ký tự; xác nhận mật khẩu trùng; từ chối email trùng; đăng nhập chỉ thành công với tài khoản đã lưu; sản phẩm cần tên, giá dương, danh mục Snack/Bánh/Kẹo; CRUD lưu trong localStorage; giỏ hàng tính giá × số lượng; tìm kiếm không phân biệt hoa/thường; nội dung liên hệ dài 10–500 ký tự.
 
-### AI-generated draft (v1)
+## Các phiên bản
 
-Draft coverage included registration, login, product CRUD, catalog filtering, cart, and contact validation. Draft test cases were phrased as generic pass/fail scenarios and did not consistently identify the test design technique or the localStorage boundary.
+### Bản AI tạo (v1)
 
-### Edited version (v2)
+Bản nháp bao quát đăng ký, đăng nhập, CRUD sản phẩm, lọc danh mục, giỏ hàng và liên hệ. Một số ca còn mô tả chung, chưa nêu rõ kỹ thuật thiết kế hoặc giới hạn localStorage.
 
-The final `docs/test-plan.md` and `docs/test-cases.md` add stable IDs, boundary values at each numeric length edge, explicit state transitions, priorities, the localStorage test-data constraint, and a scope limit excluding payment/backend behavior. IDs and rules were checked against the source files and retrieved context. This edit was prepared on the student's behalf and should be reviewed before submission.
+### Bản đã rà soát/chỉnh sửa (v2)
+
+Các tệp `docs/test-plan.md` và `docs/test-cases.md` đã được bổ sung mã ca ổn định, giá trị biên, chuyển trạng thái, độ ưu tiên, giới hạn phạm vi và điều kiện dữ liệu thử. Nội dung này được chuẩn bị thay sinh viên; sinh viên cần đọc và chỉnh theo cách hiểu của mình trước khi nộp.

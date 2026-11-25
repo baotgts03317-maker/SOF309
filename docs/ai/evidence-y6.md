@@ -1,31 +1,31 @@
-# AI evidence — Y6 implementation stages
+# Minh chứng sử dụng AI — Y6: Các giai đoạn thực hiện
 
-## Page Object and Selenium script
+## Page Object và kịch bản Selenium
 
-- Tool/model: OpenAI Codex, GPT-6 (build ID unavailable in the session UI), 2026-11-12.
-- Prompt: “Using the retrieved Snacky business rules and the supplied HTML/JavaScript pages, create Java Selenium Page Objects for registration, login, product administration, and cart. Add JUnit browser scenarios for successful registration/login, product CRUD, and cart quantity/total. Keep selectors tied to existing IDs or data attributes, clear localStorage between tests, and do not invent checkout or server behavior.”
-- AI draft: one Selenium test class drove the pages directly and had no explicit Page Object boundary.
-- Edited version: `src/test/java/edu/sof309/snacky/pages/` separates RegisterPage, LoginPage, AdminPage, and CartPage. `SnackyUiTest` now composes those pages, uses generated test emails, clears browser state, and tests only present features. `data-action` selectors were added to the existing product row buttons.
+- Công cụ/mô hình: OpenAI Codex, nhãn GPT-6 (phiên làm việc không hiển thị mã bản dựng), ngày 12/11/2026.
+- Prompt gốc viết bằng tiếng Anh. Bản dịch: “Dựa trên quy tắc Snacky và các trang HTML/JavaScript được cung cấp, tạo Page Object Java cho đăng ký, đăng nhập, quản trị sản phẩm và giỏ hàng. Viết kịch bản JUnit/Selenium cho đăng ký/đăng nhập thành công, CRUD sản phẩm và thay đổi số lượng/tổng giỏ hàng. Dùng ID hoặc thuộc tính dữ liệu hiện có làm bộ chọn, xóa localStorage giữa các kịch bản, không tự thêm thanh toán hay backend.”
+- Bản AI tạo: một lớp kiểm thử thao tác trực tiếp các trang, chưa tách Page Object.
+- Bản chỉnh sửa: các lớp RegisterPage, LoginPage, AdminPage, CartPage được tách trong `src/test/java/edu/sof309/snacky/pages/`; `SnackyUiTest` phối hợp các lớp đó, tạo email thử duy nhất và xóa dữ liệu trình duyệt giữa các ca. Thuộc tính `data-action` được thêm cho nút sửa/xóa sản phẩm.
 
-## Error analysis and debugging
+## Phân tích lỗi và gỡ lỗi
 
-- Failed run: `mvn -Psmoke test` in the restricted shell failed during Selenium test setup.
-- Stack trace excerpt: `java.nio.file.AccessDeniedException: ...\\ASM-source\\ASM` at `WindowsPath.toRealPath` and `SnackyUiTest.startStaticServer(SnackyUiTest.java:40)`.
-- AI diagnosis: the failure happened before a browser scenario began, while resolving the test web root. The same full suite had already passed with workspace file access; this was an execution permission issue, not a Snacky behavior defect.
-- Action and result: reran the smoke suite with permission to read the workspace. Both smoke tests passed. No application code change was made for this environment-only failure.
-- Separate Selenium warning: Chrome exposes CDP 157 while Selenium 4.52.0 includes CDP 156; tests use standard WebDriver APIs and passed. This is recorded as a compatibility warning, not a test failure.
+- Lần chạy lỗi: `mvn -Psmoke test` trong môi trường bị giới hạn quyền đọc.
+- Trích đoạn stack trace: `java.nio.file.AccessDeniedException: ...\\ASM-source\\ASM`, tại `WindowsPath.toRealPath` và `SnackyUiTest.startStaticServer(SnackyUiTest.java:40)`.
+- Phân tích của AI: lỗi xảy ra trước khi chạy kịch bản trình duyệt, khi xác định thư mục gốc của website. Đây là vấn đề quyền truy cập môi trường, không phải lỗi chức năng Snacky.
+- Cách xử lý/kết quả: chạy lại nhóm smoke với quyền đọc thư mục dự án; cả 2 kiểm thử đều đạt. Không cần sửa mã ứng dụng vì lỗi thuộc môi trường chạy.
+- Cảnh báo riêng: Chrome dùng CDP 157 còn Selenium 4.52.0 hỗ trợ gần nhất CDP 156. Các ca chỉ dùng WebDriver tiêu chuẩn và đều đạt.
 
-## GitHub Actions workflow
+## GitHub Actions
 
-- Prompt: “Create a GitHub Actions workflow that runs the full Maven/JUnit/Selenium suite on push and pull request, supports a manually selected smoke group, and uploads the Extent HTML and Surefire XML reports even when a test fails.”
-- AI draft: one workflow job running the suite and uploading reports.
-- Edited version: `.github/workflows/ci.yml` selects the `smoke` Maven profile only for a manual `group=smoke` run; push, pull request, and manual full runs use the full suite. Report upload uses `always()` so failures remain inspectable. Actions and dependency versions were checked against primary project documentation when available.
+- Prompt gốc tiếng Anh; bản dịch: “Tạo workflow GitHub Actions chạy toàn bộ JUnit/Selenium khi push và pull request, cho phép chọn nhóm smoke khi chạy thủ công, đồng thời tải báo cáo Extent HTML và Surefire XML kể cả khi kiểm thử lỗi.”
+- Bản AI tạo: một workflow chạy bộ kiểm thử rồi tải báo cáo.
+- Bản chỉnh sửa: `.github/workflows/ci.yml` chọn profile smoke khi người dùng chạy thủ công với nhóm `smoke`; push, pull request và chạy thủ công nhóm đầy đủ sẽ chạy toàn bộ. Bước tải báo cáo dùng `always()` để vẫn lưu báo cáo khi kiểm thử thất bại.
 
-## Code review decisions
+## Quyết định khi rà soát mã
 
-| AI proposal | Decision | Reason |
+| Đề xuất của AI | Quyết định | Lý do |
 |---|---|---|
-| Convert the supplied site into a Spring Boot application with database-backed accounts | Deferred | The supplied archive is a static site with no backend; a rewrite would exceed the assignment's testing focus and change the prior project substantially. The limitation is documented for the defense. |
-| Add product update behavior so the chosen page has full CRUD | Accepted | Admin had create/read/delete only; update is needed for Y4 CRUD coverage. |
-| Keep registration/login data in localStorage for the browser test demo | Accepted with limitation | Matches the static application architecture and permits local test flows. It is not secure authentication and is explicitly documented. |
-| Use stable IDs/data attributes in browser selectors | Accepted | Reduces test coupling to visible text layout and supports Page Object scripts. |
+| Chuyển website thành Spring Boot và thêm cơ sở dữ liệu | Chưa thực hiện | ASM.rar là website tĩnh; viết lại toàn bộ vượt phạm vi tập trung kiểm thử và thay đổi đáng kể dự án ban đầu. |
+| Bổ sung sửa sản phẩm để có đủ CRUD | Chấp nhận | Trang quản trị ban đầu chỉ có thêm/xem/xóa; Y4 yêu cầu kiểm thử CRUD. |
+| Dùng localStorage cho tài khoản demo | Chấp nhận có giới hạn | Phù hợp cấu trúc website tĩnh và kiểm thử cục bộ; không an toàn cho xác thực thật. |
+| Dùng ID/thuộc tính dữ liệu ổn định cho Selenium | Chấp nhận | Giúp bộ chọn ít phụ thuộc cách trình bày giao diện. |
