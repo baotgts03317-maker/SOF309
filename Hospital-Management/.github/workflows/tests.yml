@@ -15,6 +15,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+      - uses: browser-actions/setup-chrome@v1
       - name: Chay JUnit
         run: mvn --batch-mode test
       - name: Luu bao cao JUnit va Extent
