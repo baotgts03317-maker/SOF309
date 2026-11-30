@@ -1,0 +1,50 @@
+name: Kiem thu
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  junit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Chay JUnit
+        run: mvn --batch-mode test
+      - name: Luu bao cao JUnit va Extent
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-extent-report
+          path: |
+            target/surefire-reports/
+            target/extent-report/
+          if-no-files-found: warn
+
+  selenium-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: browser-actions/setup-chrome@v1
+      - name: Chay Selenium smoke
+        run: mvn --batch-mode -Psmoke test
+      - name: Luu bao cao Selenium va Extent
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-extent-report
+          path: |
+            target/surefire-reports/
+            target/extent-report/
+          if-no-files-found: warn
