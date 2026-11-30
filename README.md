@@ -1,28 +1,27 @@
-# Snacky — Bài tập SOF309
+# Hệ thống quản lý bệnh viện
 
-Snacky là website cửa hàng bánh kẹo HTML/CSS/JavaScript được cung cấp trong ASM.rar. Bản này bổ sung đăng ký/đăng nhập mẫu và chức năng sửa sản phẩm để kiểm thử CRUD. Dữ liệu lưu trong localStorage của trình duyệt; đây chỉ là bản demo, không phải hệ thống xác thực an toàn.
+## Y1 — Chạy ứng dụng
 
-## Chạy website
+Ứng dụng dùng Java 17, Spring Boot, Thymeleaf và PostgreSQL. Tạo cơ sở dữ liệu PostgreSQL tên `hospitaldb`, sao chép `.env.example` thành `.env` và đặt các biến môi trường `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `FILE_UPLOAD_DIR` trong cấu hình chạy. Không đưa mật khẩu thật lên Git.
 
-Mở PowerShell tại thư mục này và chạy:
+Chạy bằng Maven: `mvn spring-boot:run`. Mở `http://localhost:8081`. Đăng ký tài khoản bệnh nhân tại `/register`; tài khoản quản trị phải được tạo trong môi trường phát triển riêng. Không có tài khoản mẫu hoặc dữ liệu bệnh nhân thật được đóng gói.
 
-```powershell
-py -m http.server 8000
-```
+## Y2 — Kế hoạch và ca kiểm thử
 
-Mở `http://localhost:8000/index.html`.
+Xem [Kế hoạch kiểm thử](docs/KE_HOACH_KIEM_THU.md) và [Ghi nhận sử dụng AI/RAG](docs/GHI_NHAN_AI_RAG.md). Quy tắc nghiệp vụ trong tài liệu được đối chiếu với các service và DTO của dự án.
 
-## Chạy kiểm thử
+## Y3 — Kiểm thử đơn vị
 
-Cần Java 21 trở lên, Maven 3.9 trở lên và Google Chrome. Selenium Manager tự tìm trình điều khiển phù hợp.
+`mvn test` chạy kiểm thử dịch vụ đăng ký và đặt lịch với Mockito. Các kiểm thử không cần kết nối cơ sở dữ liệu sản xuất.
 
-```powershell
-mvn test
-mvn -Psmoke test
-```
+## Y4 — Kiểm thử giao diện Selenium
 
-Lệnh thứ nhất chạy toàn bộ kiểm thử luật nghiệp vụ Java và các luồng trình duyệt. Lệnh thứ hai chạy nhóm smoke đăng ký/đăng nhập/CRUD. Báo cáo HTML/XML nằm trong `target/`.
+Máy chạy cần Google Chrome và ChromeDriver tương thích. Lệnh `mvn -Psmoke test` chạy ca giao diện: đăng ký bệnh nhân, đăng nhập bệnh nhân, đăng nhập quản trị, khóa/mở khóa và xóa tài khoản bệnh nhân giả lập. Kiểm thử dùng cơ sở dữ liệu H2 riêng và tài khoản dữ liệu tổng hợp.
 
-## Giới hạn
+## Y5 — GitHub Actions và báo cáo
 
-ASM.rar chỉ có HTML/CSS/JavaScript, không có controller Java, máy chủ hay cơ sở dữ liệu. JUnit kiểm tra bộ luật nghiệp vụ tham chiếu viết bằng Java; Selenium kiểm tra trực tiếp website. Hãy trình bày rõ giới hạn này khi bảo vệ.
+Workflow `.github/workflows/tests.yml` chạy kiểm thử khi push, pull request hoặc chạy thủ công. Job đầy đủ chạy JUnit; job smoke chạy Selenium; cả hai lưu báo cáo Surefire và Extent dưới dạng artifact. Báo cáo Extent nằm tại `target/extent-report/index.html` sau khi chạy test.
+
+## Y6 — Bằng chứng AI và đánh giá
+
+Xem [Ghi nhận sử dụng AI/RAG](docs/GHI_NHAN_AI_RAG.md). Gợi ý AI được kiểm tra lại theo mã nguồn; phần kiểm thử được chạy trong môi trường H2 độc lập. Stack trace, kết quả CI và báo cáo được lưu cùng artifact của lần chạy.

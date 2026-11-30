@@ -1,6 +1,13 @@
 target/
-.m2/
-.tools/
+uploads/
+.env
+.env.*
+!.env.example
 .idea/
 .vscode/
-*.iml
+.project
+.classpath
+.settings/
+.m2/
+.tools/
+*.log
