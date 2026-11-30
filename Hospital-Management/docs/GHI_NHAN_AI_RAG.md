@@ -19,7 +19,7 @@ AI hỗ trợ chuyển quy tắc đã có trong mã nguồn thành ca kiểm th�
 
 **Prompt thiết kế Selenium:** “Tạo kịch bản giao diện cho đăng ký bệnh nhân, đăng nhập, và thao tác quản trị khóa/mở khóa/xóa user. Dữ liệu phải tổng hợp, mỗi lần chạy dùng email duy nhất, không gọi cơ sở dữ liệu ngoài.”
 
-**Kết quả được giữ:** luồng Selenium trong `HospitalUiSmokeTest` dùng email ngẫu nhiên `example.test`, H2 test profile, tài khoản quản trị tổng hợp được băm mật khẩu lúc khởi tạo và trình duyệt headless.
+**Kết quả được giữ:** luồng Selenium trong `HospitalUiSmokeTest` dùng email ngẫu nhiên `example.test`, H2 test profile, tài khoản quản trị tổng hợp được băm mật khẩu lúc khởi tạo và trình duyệt headless. Locator và thao tác được đóng gói theo Page Object trong `src/test/java/com/hospital/pages/` (`RegistrationPage`, `LoginPage`, `AdminUsersPage`); test chỉ điều phối các trang.
 
 ## Rà soát và giới hạn
 
