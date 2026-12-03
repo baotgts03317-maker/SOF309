@@ -4,7 +4,7 @@
 
 Ứng dụng dùng Java 17, Spring Boot, Thymeleaf và PostgreSQL. Tạo cơ sở dữ liệu PostgreSQL tên `hospitaldb`, sao chép `.env.example` thành `.env` và đặt các biến môi trường `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `FILE_UPLOAD_DIR` trong cấu hình chạy. Không đưa mật khẩu thật lên Git.
 
-Chạy bằng Maven: `mvn spring-boot:run`. Mở `http://localhost:8081`. Đăng ký tài khoản bệnh nhân tại `/register`; tài khoản quản trị phải được tạo trong môi trường phát triển riêng. Không có tài khoản mẫu hoặc dữ liệu bệnh nhân thật được đóng gói.
+Trên Windows, mở Command Prompt tại thư mục dự án và chạy `mvnw.cmd spring-boot:run`. Maven Wrapper sẽ tự tải Maven ở lần đầu, nên không cần cài lệnh `mvn` toàn máy. Mở `http://localhost:8081`. Đăng ký tài khoản bệnh nhân tại `/register`; tài khoản quản trị phải được tạo trong môi trường phát triển riêng. Không có tài khoản mẫu hoặc dữ liệu bệnh nhân thật được đóng gói.
 
 ## Y2 — Kế hoạch và ca kiểm thử
 
@@ -12,11 +12,11 @@ Xem [Kế hoạch kiểm thử](docs/KE_HOACH_KIEM_THU.md) và [Ghi nhận sử 
 
 ## Y3 — Kiểm thử đơn vị
 
-`mvn test` chạy kiểm thử dịch vụ đăng ký và đặt lịch với Mockito. Các kiểm thử không cần kết nối cơ sở dữ liệu sản xuất.
+`mvnw.cmd test` chạy kiểm thử dịch vụ đăng ký và đặt lịch với Mockito. Các kiểm thử không cần kết nối cơ sở dữ liệu sản xuất.
 
 ## Y4 — Kiểm thử giao diện Selenium
 
-Máy chạy cần Google Chrome và ChromeDriver tương thích. Lệnh `mvn -Psmoke test` chạy ca giao diện: đăng ký bệnh nhân, đăng nhập bệnh nhân, đăng nhập quản trị, khóa/mở khóa và xóa tài khoản bệnh nhân giả lập. Kiểm thử dùng cơ sở dữ liệu H2 riêng và tài khoản dữ liệu tổng hợp.
+Máy chạy cần Google Chrome và ChromeDriver tương thích. Lệnh `mvnw.cmd -Psmoke test` chạy ca giao diện: đăng ký bệnh nhân, đăng nhập bệnh nhân, đăng nhập quản trị, khóa/mở khóa và xóa tài khoản bệnh nhân giả lập. Kiểm thử dùng cơ sở dữ liệu H2 riêng và tài khoản dữ liệu tổng hợp.
 
 ## Y5 — GitHub Actions và báo cáo
 
