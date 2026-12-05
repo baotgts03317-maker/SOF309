@@ -8,7 +8,7 @@ Trên Windows, mở Command Prompt tại thư mục dự án và chạy `mvnw.cm
 
 ## Y2 — Kế hoạch và ca kiểm thử
 
-Xem [Kế hoạch kiểm thử](docs/KE_HOACH_KIEM_THU.md) và [Ghi nhận sử dụng AI/RAG](docs/GHI_NHAN_AI_RAG.md). Quy tắc nghiệp vụ trong tài liệu được đối chiếu với các service và DTO của dự án.
+Mở [bảng Excel Test Plan và Test Cases](docs/Y2_Test_Cases.xlsx) để xem phạm vi và 10 ca kiểm thử. [Tài liệu ghi Prompt, bản AI sinh ban đầu và bản đã chỉnh sửa](docs/Y2_AI_Prompt_Versions.docx) được lưu riêng. Quy tắc nghiệp vụ được đối chiếu với mã nguồn và test hiện có.
 
 ## Y3 — Kiểm thử đơn vị
 
