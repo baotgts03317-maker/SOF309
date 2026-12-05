@@ -16,7 +16,7 @@ Mở [bảng Excel Test Plan và Test Cases](docs/Y2_Test_Cases.xlsx) để xem 
 
 ## Y4 — Kiểm thử giao diện Selenium
 
-Máy chạy cần Google Chrome và ChromeDriver tương thích. Lệnh `mvnw.cmd -Psmoke test` chạy ca giao diện: đăng ký bệnh nhân, đăng nhập bệnh nhân, đăng nhập quản trị, khóa/mở khóa và xóa tài khoản bệnh nhân giả lập. Kiểm thử dùng cơ sở dữ liệu H2 riêng và tài khoản dữ liệu tổng hợp.
+Máy chạy cần Google Chrome và ChromeDriver tương thích. Lệnh `mvnw.cmd -Psmoke test` chạy ca giao diện: đăng ký bệnh nhân, đăng nhập bệnh nhân, đăng nhập quản trị, khóa/mở khóa và xóa tài khoản bệnh nhân giả lập. Kiểm thử dùng cơ sở dữ liệu H2 riêng và tài khoản dữ liệu tổng hợp. Xem [kết quả chạy Y4](docs/evidence/KET_QUA_Y4_SELENIUM.md).
 
 ## Y5 — GitHub Actions và báo cáo
 
