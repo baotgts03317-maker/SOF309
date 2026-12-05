@@ -24,4 +24,4 @@ Workflow `.github/workflows/tests.yml` chạy kiểm thử khi push, pull reques
 
 ## Y6 — Bằng chứng AI và đánh giá
 
-Xem [Ghi nhận sử dụng AI/RAG](docs/GHI_NHAN_AI_RAG.md). Gợi ý AI được kiểm tra lại theo mã nguồn; phần kiểm thử được chạy trong môi trường H2 độc lập. Stack trace, kết quả CI và báo cáo được lưu cùng artifact của lần chạy.
+Xem [Ghi nhận sử dụng AI/RAG](docs/GHI_NHAN_AI_RAG.md) và [minh chứng AI theo 5 giai đoạn Y6](docs/evidence/Y6_AI_EVIDENCE.md). Tài liệu Y6 ghi prompt, đối chiếu bản AI với code cuối, phân tích debug, workflow và quyết định review. Báo cáo JUnit/Selenium được lưu cùng artifact của GitHub Actions.
