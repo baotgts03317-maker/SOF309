@@ -10,6 +10,6 @@ public class LoginPage {
     public void login(String email, String password) {
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys(password);
-        driver.findElement(By.cssSelector("form")).submit();
+        driver.findElement(By.cssSelector("form button[type='submit']")).click();
     }
 }

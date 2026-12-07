@@ -36,9 +36,16 @@ class HospitalUiSmokeTest {
     void registersLogsInAndPerformsUserCrud() {
         ChromeOptions options = new ChromeOptions();
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-        options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--window-size=1365,1000");
+        options.addArguments(
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-background-networking",
+                "--host-resolver-rules=MAP cdn.jsdelivr.net 127.0.0.1",
+                "--window-size=1365,1000"
+        );
         driver = new ChromeDriver(options);
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(15));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(45));
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(12));
         String email = "patient-" + UUID.randomUUID() + "@example.test";
         String base = "http://127.0.0.1:" + port;
