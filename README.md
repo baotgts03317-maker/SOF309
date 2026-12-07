@@ -8,7 +8,7 @@ Trên Windows, mở Command Prompt tại thư mục dự án và chạy `mvnw.cm
 
 ## Y2 — Kế hoạch và ca kiểm thử
 
-Mở [bảng Excel Test Plan và Test Cases](docs/Y2_Test_Cases.xlsx) để xem phạm vi và 10 ca kiểm thử. [Tài liệu ghi Prompt, bản AI sinh ban đầu và bản đã chỉnh sửa](docs/Y2_AI_Prompt_Versions.docx) được lưu riêng. Quy tắc nghiệp vụ được đối chiếu với mã nguồn và test hiện có.
+Mở [bảng Excel Test Plan và Test Cases](docs/Y2_Test_Cases.xlsx) để xem phạm vi và 65 ca kiểm thử. [Tài liệu ghi Prompt, các phiên bản AI và bản đã chỉnh sửa](docs/Y2_AI_Prompt_Versions.docx) được lưu riêng. Quy tắc nghiệp vụ được đối chiếu với mã nguồn và test hiện có; workbook phân biệt ca đã có script với ca mới là thiết kế.
 
 ## Y3 — Kiểm thử đơn vị
 

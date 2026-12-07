@@ -10,7 +10,7 @@
 
 - **Prompt, bản AI sinh và bản đã chỉnh:** [Y2_AI_Prompt_Versions.docx](../Y2_AI_Prompt_Versions.docx).
 - **RAG context:** `UserServiceImpl.java`, `AppointmentServiceImpl.java`, DTO đăng ký/đặt lịch, `AdminController.java` và các test hiện có.
-- **Kết quả cuối:** workbook [Y2_Test_Cases.xlsx](../Y2_Test_Cases.xlsx), gồm Test Plan và 10 test case.
+- **Kết quả cuối:** workbook [Y2_Test_Cases.xlsx](../Y2_Test_Cases.xlsx), gồm Test Plan và 65 test case; chỉ các ca được ghi rõ đã có script mới tính là đã tự động hóa.
 - **Rà soát:** chỉ giữ quy tắc xác minh được trong source/test; ghi rõ lịch trùng hiện xét bác sĩ + ngày, không suy đoán xét giờ.
 
 ## 2. Viết Page Object và Test Script
